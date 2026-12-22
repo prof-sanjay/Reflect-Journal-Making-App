@@ -6,7 +6,6 @@ import axios from "axios";
 // ========================================
 export const API_BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:5003";
 
-
 // Create Axios instance
 const apiClient = axios.create({
   baseURL: API_BASE_URL,
@@ -23,62 +22,6 @@ apiClient.interceptors.request.use((config) => {
   return config;
 });
 
-
-// ============================================================================
-// ⭐ REFLECTIONS
-// ============================================================================
-export const fetchReflections = async () => {
-  const res = await apiClient.get("/api/reflections");
-  return res.data;
-};
-
-export const updateReflection = async (data) => {
-  const res = await apiClient.post("/api/reflections", data);
-  return res.data;
-};
-
-export const uploadMedia = async (formData) => {
-  const res = await apiClient.post("/api/media/upload", formData, {
-    headers: { "Content-Type": "multipart/form-data" },
-  });
-  return res.data;
-};
-
-
-// ============================================================================
-// ⭐ HABITS
-// ============================================================================
-export const createHabit = async (data) => {
-  const res = await apiClient.post("/api/habits", data);
-  return res.data;
-};
-
-export const getHabits = async () => {
-  const res = await apiClient.get("/api/habits");
-  return res.data;
-};
-
-export const markHabitComplete = async (id, date) => {
-  const res = await apiClient.post(`/api/habits/${id}/complete`, { date });
-  return res.data;
-};
-
-export const updateHabit = async (id, updates) => {
-  const res = await apiClient.put(`/api/habits/${id}`, updates);
-  return res.data;
-};
-
-export const deleteHabit = async (id) => {
-  const res = await apiClient.delete(`/api/habits/${id}`);
-  return res.data;
-};
-
-export const getHabitStats = async () => {
-  const res = await apiClient.get("/api/habits/stats");
-  return res.data;
-};
-
-
 // ============================================================================
 // ⭐ WELLNESS
 // ============================================================================
@@ -91,7 +34,6 @@ export const saveWellnessData = async (data) => {
   const res = await apiClient.post("/api/wellness", data);
   return res.data;
 };
-
 
 // ============================================================================
 // ⭐ ANALYTICS
@@ -111,26 +53,6 @@ export const getAdminAnalytics = async () => {
   return res.data;
 };
 
-
-// ============================================================================
-// ⭐ AI
-// ============================================================================
-export const predictMood = async (text) => {
-  const res = await apiClient.post("/api/ai/predict-mood", { text });
-  return res.data;
-};
-
-export const summarizeReflection = async (text) => {
-  const res = await apiClient.post("/api/ai/summarize", { text });
-  return res.data;
-};
-
-export const getUserInsights = async (userId) => {
-  const res = await apiClient.get(`/api/ai/insights/${userId}`);
-  return res.data;
-};
-
-
 // ============================================================================
 // ⭐ ADMIN
 // ============================================================================
@@ -144,14 +66,6 @@ export const updateUser = async (userId, updates) => {
   return res.data;
 };
 
-export const assignTherapist = async (userId, therapistId) => {
-  const res = await apiClient.post("/api/admin/assign-therapist", {
-    userId,
-    therapistId,
-  });
-  return res.data;
-};
-
 export const createPrompt = async (data) => {
   const res = await apiClient.post("/api/admin/prompts", data);
   return res.data;
@@ -159,11 +73,6 @@ export const createPrompt = async (data) => {
 
 export const getAllPrompts = async () => {
   const res = await apiClient.get("/api/admin/prompts");
-  return res.data;
-};
-
-export const updatePrompt = async (id, updates) => {
-  const res = await apiClient.put(`/api/admin/prompts/${id}`, updates);
   return res.data;
 };
 
@@ -187,7 +96,6 @@ export const resolveAlert = async (id) => {
   return res.data;
 };
 
-
 // ============================================================================
 // ⭐ THERAPIST
 // ============================================================================
@@ -195,31 +103,6 @@ export const getAssignedPatients = async () => {
   const res = await apiClient.get("/api/therapist/patients");
   return res.data;
 };
-
-
-// ============================================================================
-// ⭐ NOTIFICATIONS
-// ============================================================================
-export const getNotifications = async () => {
-  const res = await apiClient.get("/api/notifications");
-  return res.data;
-};
-
-export const markNotificationAsRead = async (id) => {
-  const res = await apiClient.put(`/api/notifications/${id}/read`);
-  return res.data;
-};
-
-export const markAllNotificationsAsRead = async () => {
-  const res = await apiClient.put("/api/notifications/read-all");
-  return res.data;
-};
-
-export const deleteNotification = async (id) => {
-  const res = await apiClient.delete(`/api/notifications/${id}`);
-  return res.data;
-};
-
 
 // Export axios instance
 export default apiClient;
